@@ -9,6 +9,7 @@
   window.__pfLightbox = true;
 
   var GROUPS = '.gallery-section, .gallery-grid, .jg';
+  var SKIP = 'nav, footer, .nav, .pf-lb';
 
   var css = document.createElement('style');
   css.textContent = [
@@ -29,6 +30,7 @@
     'font-family:"Space Mono",monospace;font-size:0.7rem;letter-spacing:0.16em;color:#6B7A96;}',
     '.pf-lb .pf-lb-img{cursor:default;}',
     '.gallery-section img,.gallery-grid img,.jg img{cursor:zoom-in;}',
+    'main img,.project-body img,.hero-img{cursor:zoom-in;}',
     '@media(max-width:768px){',
     '.pf-lb{padding:0.6rem;}',
     '.pf-lb-img{max-width:96vw;max-height:78vh;}',
@@ -42,17 +44,27 @@
 
   var box = null, bigImg = null, counter = null, list = [], idx = 0, lastFocus = null;
 
-  function inGallery(el) {
-    return !!(el && el.closest && el.closest(GROUPS));
+  // A real content image: not in the nav or footer, not a logo or an icon,
+  // and big enough on screen to be a photo or a render.
+  function qualifies(im) {
+    if (!im || im.tagName !== 'IMG') return false;
+    if (!im.closest) return false;
+    if (im.closest(SKIP)) return false;
+    var cls = im.className || '';
+    if (typeof cls === 'string' && /logo|icon|avatar/i.test(cls)) return false;
+    var src = im.getAttribute('src') || '';
+    if (src.indexOf('data:image/svg') === 0) return false;
+    var w = im.getBoundingClientRect().width;
+    var h = im.getBoundingClientRect().height;
+    return w >= 100 && h >= 60;
   }
 
   function collect() {
-    var nodes = document.querySelectorAll('.gallery-section img, .gallery-grid img, .jg img');
+    var nodes = document.querySelectorAll('img');
     var out = [], i;
     for (i = 0; i < nodes.length; i++) {
-      var im = nodes[i];
-      if (im.closest('.pf-lb')) continue;
-      if (out.indexOf(im) === -1) out.push(im);
+      if (!qualifies(nodes[i])) continue;
+      if (out.indexOf(nodes[i]) === -1) out.push(nodes[i]);
     }
     return out;
   }
@@ -167,9 +179,7 @@
 
   document.addEventListener('click', function (e) {
     var t = e.target;
-    if (!t || t.tagName !== 'IMG') return;
-    if (t.closest('.pf-lb')) return;
-    if (!inGallery(t)) return;
+    if (!qualifies(t)) return;
     e.preventDefault();
     open(t);
   }, true);
@@ -182,7 +192,7 @@
       return;
     }
     var a = document.activeElement;
-    if (a && a.tagName === 'IMG' && inGallery(a) && (e.key === 'Enter' || e.key === ' ')) {
+    if (a && a.tagName === 'IMG' && qualifies(a) && (e.key === 'Enter' || e.key === ' ')) {
       e.preventDefault();
       open(a);
     }
