@@ -38,6 +38,15 @@ footer{padding:1.8rem 4rem;border-top:1px solid var(--border);display:flex;align
 /* ═══ IMAGE TOOLBAR ═══ */
 .img-tb-danger{border-color:rgba(255,80,80,0.3)!important;color:#ff6b6b!important;}
 .img-tb-danger:hover{background:rgba(255,80,80,0.1)!important;border-color:#ff6b6b!important;}
+
+/* ═══ JUSTIFIED IMAGE GALLERY (each image whole at its own ratio) ═══ */
+.jg{display:flex;flex-direction:column;gap:0.5rem;}
+.jg-row{display:flex;gap:0.5rem;}
+.jg-row img{width:0;min-width:0;height:auto;display:block;border:1px solid var(--border);background:var(--bg3);}
+@media(max-width:700px){
+  .jg-row{flex-wrap:wrap;justify-content:center;gap:0.4rem;}
+  .jg-row img{flex:0 0 auto !important;height:130px;width:auto;}
+}
 </style>
 </head>
 <body>
@@ -56,22 +65,32 @@ footer{padding:1.8rem 4rem;border-top:1px solid var(--border);display:flex;align
 <div class="info-bar">
   <div class="info-item"><div class="info-label">Location</div><div class="info-value">Saudi Arabia</div></div>
   <div class="info-item"><div class="info-label">Code</div><div class="info-value">ACI 318 &middot; SBC</div></div>
-  <div class="info-item"><div class="info-label">Role</div><div class="info-value">To be added</div></div>
+  <div class="info-item"><div class="info-label">Role</div><div class="info-value">Responsible &mdash; Structural Design</div></div>
   <div class="info-item"><div class="info-label">Employer</div><div class="info-value">EMDAD Architects &amp; Engineers</div></div>
 </div>
 <div class="project-body">
   <div class="section-tag">Overview</div>
-  <p class="desc"><strong>Temporary placeholder</strong> &mdash; the project description is still to be added.</p>
+  <p class="desc">Responsible for the structural design of the two Al-Nahda towers in Saudi Arabia for EMDAD Architects &amp; Engineers. The towers stand side by side, one 17 storeys of offices and the other 26 storeys residential, linked by a three-storey bridge, with four two to three storey buildings around them. Floors combine post-tensioned and reinforced concrete slabs, and the whole project sits on a raft on piles.</p>
 </div>
 <div class="gallery-section">
   <div class="section-tag">Project Gallery</div>
   <h2>Images &amp; Models</h2>
-  <div class="gallery-grid" id="gallery">
-    <div class="gallery-item" style="display:flex;align-items:center;justify-content:center;min-height:230px;background:var(--bg3);border:1px dashed var(--border2);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;text-align:center;padding:1rem;">Project images to be added</div>
-    <div class="gallery-item" style="display:flex;align-items:center;justify-content:center;min-height:230px;background:var(--bg3);border:1px dashed var(--border2);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;text-align:center;padding:1rem;">Project images to be added</div>
-    <div class="gallery-item" style="display:flex;align-items:center;justify-content:center;min-height:230px;background:var(--bg3);border:1px dashed var(--border2);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;text-align:center;padding:1rem;">Project images to be added</div>
-    <div class="gallery-item" style="display:flex;align-items:center;justify-content:center;min-height:230px;background:var(--bg3);border:1px dashed var(--border2);color:var(--muted);font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.18em;text-transform:uppercase;text-align:center;padding:1rem;">Project images to be added</div>
-  </div>
+  <div class="jg" id="gallery">
+        <div class="jg-row">
+          <img src="al-nahda-gallery/01.jpg" alt="" style="flex:0.909 1 0%">
+          <img src="al-nahda-gallery/02.jpg" alt="" style="flex:0.726 1 0%">
+          <img src="al-nahda-gallery/03.jpg" alt="" style="flex:0.568 1 0%">
+          <img src="al-nahda-gallery/04.jpg" alt="" style="flex:0.595 1 0%">
+          <img src="al-nahda-gallery/05.jpg" alt="" style="flex:0.929 1 0%">
+          <img src="al-nahda-gallery/06.jpg" alt="" style="flex:1.228 1 0%">
+        </div>
+        <div class="jg-row">
+          <img src="al-nahda-gallery/07.jpg" alt="" style="flex:1.671 1 0%">
+          <img src="al-nahda-gallery/08.png" alt="" style="flex:0.833 1 0%">
+          <img src="al-nahda-gallery/09.png" alt="" style="flex:1.836 1 0%">
+          <img src="al-nahda-gallery/10.png" alt="" style="flex:2.290 1 0%">
+        </div>
+      </div>
 </div>
 <div class="proj-nav">
   <a href="project-olaya.html" class="pnav-link"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 8H3M7 4L3 8l4 4"></path></svg> Previous</a>
